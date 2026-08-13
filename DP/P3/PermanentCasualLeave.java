@@ -2,7 +2,7 @@ package com.example.model;
 
 import com.example.notification.Notification;
 
-public class PermanentCasualLeave extends LeaveRequest implements CasualLeave {
+public class PermanentCasualLeave extends CasualLeaveRequest {
 
     public PermanentCasualLeave(String facultyName, int leaveDays, Notification notifier) {
         super(facultyName, leaveDays, notifier);
