@@ -26,6 +26,8 @@ public class Main {
         LeaveRequestAbstractFactory permanentFactory = new PermanentFacultyFactory();
         LeaveRequestAbstractFactory contractFactory = new ContractFacultyFactory();
 
+        // 1. Permanent Faculty Leave Requests
+        System.out.println("\n--- Permanent Faculty Leave Requests ---");
         CasualLeave permCasual = permanentFactory.createCasualLeave("Dr. Anurag", 2, new EmailNotification());
         proxyService.submitLeave((LeaveRequest) permCasual);
 
@@ -36,16 +38,34 @@ public class Main {
 
         System.out.println("\n-------------------------------------------------\n");
 
+        // 2. Contract Faculty Leave Requests
+        System.out.println("\n--- Contract Faculty Leave Requests ---");
         OnDutyLeave contractOnDuty = contractFactory.createOnDutyLeave("Prof. Neha", 8, new MobileAppNotification());
         proxyService.submitLeave((LeaveRequest) contractOnDuty);
 
+        System.out.println("\n-------------------------------------------------\n");
+
+        // Attempting Medical Leave for Contract Faculty (Policy restriction check)
+        try {
+            System.out.println("Attempting Medical Leave for Contract Faculty (Prof. Neha)...");
+            contractFactory.createMedicalLeave("Prof. Neha", 3, new EmailNotification());
+        } catch (UnsupportedOperationException e) {
+            System.out.println("Policy Restriction: " + e.getMessage());
+        }
+
+        // 3. Dynamic Notification Channel Switching (Bridge Pattern)
         System.out.println("\n=================================================");
         System.out.println("   DYNAMIC NOTIFICATION CHANNEL SWITCHING (BRIDGE)");
         System.out.println("=================================================");
 
         LeaveRequest request = (LeaveRequest) permCasual;
+        System.out.println("Original Notification Channel: Email");
         System.out.println("Switching notification channel to SMS...");
         request.setNotifier(new SMSNotification());
-        request.sendApproval("Dynamically resent approval via SMS.");
+        request.sendApproval("Resent approval via SMS notification.");
+
+        System.out.println("\nSwitching notification channel to Mobile App...");
+        request.setNotifier(new MobileAppNotification());
+        request.sendApproval("Resent approval via Mobile App notification.");
     }
 }
