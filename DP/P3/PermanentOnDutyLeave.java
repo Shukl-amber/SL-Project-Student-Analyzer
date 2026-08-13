@@ -2,7 +2,7 @@ package com.example.model;
 
 import com.example.notification.Notification;
 
-public class PermanentOnDutyLeave extends LeaveRequest implements OnDutyLeave {
+public class PermanentOnDutyLeave extends OnDutyLeaveRequest {
 
     public PermanentOnDutyLeave(String facultyName, int leaveDays, Notification notifier) {
         super(facultyName, leaveDays, notifier);
