@@ -2,7 +2,7 @@ package com.example.model;
 
 import com.example.notification.Notification;
 
-public class PermanentMedicalLeave extends LeaveRequest implements MedicalLeave {
+public class PermanentMedicalLeave extends MedicalLeaveRequest {
 
     public PermanentMedicalLeave(String facultyName, int leaveDays, Notification notifier) {
         super(facultyName, leaveDays, notifier);
