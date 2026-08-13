@@ -2,7 +2,6 @@ package com.example.factory;
 
 import com.example.model.CasualLeave;
 import com.example.model.ContractCasualLeave;
-import com.example.model.ContractMedicalLeave;
 import com.example.model.ContractOnDutyLeave;
 import com.example.model.MedicalLeave;
 import com.example.model.OnDutyLeave;
@@ -17,7 +16,7 @@ public class ContractFacultyFactory implements LeaveRequestAbstractFactory {
 
     @Override
     public MedicalLeave createMedicalLeave(String facultyName, int leaveDays, Notification notifier) {
-        return new ContractMedicalLeave(facultyName, leaveDays, notifier);
+        throw new UnsupportedOperationException("Contract Faculty members are not eligible for Medical Leave.");
     }
 
     @Override
